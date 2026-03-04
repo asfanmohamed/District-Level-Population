@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sri Lanka · 25 districts · population 2014–2024</title>
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- Chart.js 3 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <h1>
+            <i class="fas fa-map-marked-alt"></i> District-wise Population Trends in Sri Lanka
+            <span>2014 – 2024</span>
+        </h1>
+        <!-- Quick stat: total population (example) -->
+        <div class="quick-stat">
+            <i class="fas fa-users"></i> 🇱🇰 Total (2024): 22.5M
+        </div>
+        <!-- About link to separate page -->
+        <a href="about.html" class="about-badge" title="Learn more about this project">
+            <i class="fas fa-info-circle"></i> About
+        </a>
+        <!-- Sri Lanka flag and emblem -->
+        <div class="country-symbols">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png" alt="Sri Lanka Flag" class="flag-img">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Emblem_of_Sri_Lanka.svg/722px-Emblem_of_Sri_Lanka.svg.png" alt="Sri Lanka Emblem" class="emblem-img">
+        </div>
+    </div>
+    <div class="header-wave"></div>
+</header>
+<div class="main-container">
+    <!-- Left column: map + chart stacked -->
+    <div class="left-column">
+        <div class="map-panel">
+            <div id="map"></div>
+        </div>
+        <!-- Top 10 chart moved here -->
+        <div class="chart-section">
+            <h3>📊 top 10 districts (total population)</h3>
+            <div class="chart-container">
+                <canvas id="popChart"></canvas>
+            </div>
+        </div>
+    </div>
+    <!-- Sidebar (without the chart) -->
+    <div class="sidebar">
+        <h3>⏲️ time selector</h3>
+        <div class="year-slider">
+            <span>2014</span>
+            <input type="range" id="yearRange" min="2014" max="2024" value="2024" step="1">
+            <span class="year-value" id="yearDisplay">2024</span>
+        </div>
+
+        <h3>🎨 fill legend (total population)</h3>
+        <div id="legend" class="legend"></div>
+
+        <h3>📍 active district</h3>
+        <div id="districtInfo" class="info-card">
+            <p style="color:#6a8aaa; font-style:italic; margin-bottom:0.5rem;">click any district on map</p>
+            <div class="district-name">—</div>
+            <div><span class="district-pop">0</span></div>
+            <div class="gender-row"><span class="gender-male">♂ male: —</span><span class="gender-female">♀ female: —</span></div>
+            <div class="district-meta"><span>area °²</span><span>—</span></div>
+        </div>
+
+        <!-- Removed chart from here -->
+
+        <div class="footer-note">
+            ⚡ Source: Registrar General's Department
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+<footer>
+  <div class="footer-container">
+    <div class="footer-top">
+      <div class="footer-about">
+        <h4><i class="fas fa-map-marked-alt" style="margin-right: 0.5rem;"></i> Sri Lanka Population Trends</h4>
+        <p>District-wise population data from 2014 to 2024, sourced from the Registrar General's Department. Visualizing demographic changes across 25 districts.</p>
+        <div class="footer-social">
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="about.html"><i class="fas fa-info-circle"></i> About Project</a></li>
+          <li><a href="about.html"><i class="fas fa-chart-line"></i> Methodology</a></li>
+          <li><a href="about.html"><i class="fas fa-envelope"></i> Contact</a></li>
+          <li><a href="about.html"><i class="fas fa-file-alt"></i> Data Sources</a></li>
+        </ul>
+      </div>
+      <div class="footer-gov">
+        <h4>Government Links</h4>
+        <ul>
+          <li><a href="https://www.gov.lk" target="_blank" rel="noopener"><i class="fas fa-landmark"></i> gov.lk</a></li>
+          <li><a href="http://www.statistics.gov.lk" target="_blank" rel="noopener"><i class="fas fa-chart-bar"></i> Dept. of Census</a></li>
+          <li><a href="https://www.rgd.gov.lk" target="_blank" rel="noopener"><i class="fas fa-database"></i> Registrar General</a></li>
+          <li><a href="https://www.immigration.gov.lk" target="_blank" rel="noopener"><i class="fas fa-passport"></i> Immigration</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p><i class="fas fa-copyright"></i> 2026 A. Mohamed Asfan · Developed this website. Data: <a href="https://www.rgd.gov.lk" target="_blank">Registrar General's Department</a>.</p>
+      <p class="footer-credit"><i class="fas fa-heart" style="color: #e85d5d;"></i> designed with care for Sri Lanka</p>
+    </div>
+  </div>
+</footer>
+
+  
+<!-- Styles and scripts -->
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

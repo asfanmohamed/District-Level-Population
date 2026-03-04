@@ -1,0 +1,380 @@
+/* ----- modern research palette – clean, airy, confident ----- */
+:root {
+  --primary-deep: #0b2f44;
+  --primary-medium: #1e4f6e;
+  --accent-blue: #2c7da0;
+  --accent-coral: #e85d5d;
+  --bg-soft: #f4f9ff;
+  --card-white: #ffffff;
+  --shadow-sm: 0 6px 12px -6px rgba(0, 32, 64, 0.08), 0 2px 4px rgba(0,20,40,0.02);
+  --shadow-md: 0 20px 28px -12px rgba(0, 45, 70, 0.18), 0 6px 10px -6px rgba(0,20,40,0.08);
+  --border-light: 1px solid rgba(18, 60, 90, 0.08);
+  --radius-card: 28px;
+  --radius-element: 40px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  background: var(--bg-soft);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  color: #1a2e42;
+  line-height: 1.5;
+}
+
+/* ----- main container ----- */
+.main-container {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  gap: 2px;
+  background: #c2d5e8;
+}
+
+.map-panel {
+  flex: 3.2;
+  background: #dde7f2;
+  border-radius: 0 20px 20px 0;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,0.5), var(--shadow-sm);
+}
+
+#map {
+  height: 100%;
+  width: 100%;
+  background: #d0deec;
+}
+
+/* ----- sidebar ----- */
+.sidebar {
+  flex: 1.4;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(8px);
+  border-left: 1px solid rgba(18, 52, 77, 0.15);
+  overflow-y: auto;
+  padding: 2rem 1.8rem;
+  box-shadow: -6px 0 24px -12px rgba(18, 52, 77, 0.2);
+  scrollbar-width: thin;
+  scrollbar-color: #9ab3cf #eef3f9;
+}
+
+.sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+.sidebar::-webkit-scrollbar-track {
+  background: #eef3f9;
+  border-radius: 12px;
+}
+.sidebar::-webkit-scrollbar-thumb {
+  background: #9ab3cf;
+  border-radius: 12px;
+  border: 1px solid #d6e3f0;
+}
+
+.sidebar h3 {
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #3b5f7c;
+  margin: 2rem 0 0.9rem 0;
+  border-bottom: 2px solid rgba(42, 105, 145, 0.15);
+  padding-bottom: 0.5rem;
+}
+.sidebar h3:first-of-type {
+  margin-top: 0;
+}
+
+/* year slider */
+.year-slider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: #ffffff;
+  padding: 0.7rem 1.2rem;
+  border-radius: 60px;
+  border: var(--border-light);
+  box-shadow: var(--shadow-sm), inset 0 1px 4px white;
+}
+
+.year-slider span:first-child {
+  font-weight: 520;
+  color: var(--primary-medium);
+}
+
+.year-slider input[type=range] {
+  flex: 1;
+  height: 6px;
+  -webkit-appearance: none;
+  background: linear-gradient(90deg, #a3c2dc, #1a5f85);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.year-slider input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px #0b314a, 0 0 0 3px rgba(255,255,255,0.8);
+  border: 2px solid #0f4162;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.year-slider input[type=range]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+  background: #ecf5ff;
+}
+
+.year-value {
+  background: #113753;
+  color: white;
+  padding: 0.3rem 1.4rem;
+  border-radius: 40px;
+  font-weight: 550;
+  min-width: 4.5rem;
+  text-align: center;
+  box-shadow: inset 0 1px 4px rgba(255,255,255,0.2), 0 4px 8px rgba(0,30,50,0.2);
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+/* legend */
+.legend {
+  background: rgba(255,255,255,0.75);
+  backdrop-filter: blur(4px);
+  border-radius: 32px;
+  padding: 1.2rem 1.5rem;
+  border: 1px solid rgba(190, 210, 230, 0.6);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  margin: 1rem 0 0.2rem;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+  color: #1f405b;
+  font-weight: 480;
+}
+
+.legend-color {
+  width: 30px;
+  height: 16px;
+  border-radius: 30px;
+  box-shadow: 0 2px 6px rgba(0,30,50,0.15);
+  border: 2px solid rgba(255,255,255,0.7);
+}
+
+/* info card */
+.info-card {
+  background: var(--card-white);
+  border-radius: var(--radius-card);
+  padding: 1.8rem 1.8rem;
+  margin: 1.2rem 0 2rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(170, 200, 230, 0.3);
+  transition: transform 0.2s ease, box-shadow 0.2s;
+}
+.info-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 28px 34px -16px rgba(17, 65, 102, 0.25);
+}
+
+.info-card .district-name {
+  font-size: 1.7rem;
+  font-weight: 650;
+  color: #0b3d5c;
+  margin-bottom: 0.3rem;
+  letter-spacing: -0.01em;
+}
+
+.district-pop {
+  font-size: 2.4rem;
+  font-weight: 750;
+  color: #1b6b93;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  background: linear-gradient(145deg, #1b6b93, #134f70);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gender-row {
+  display: flex;
+  justify-content: space-between;
+  background: #f0f8ff;
+  padding: 0.7rem 1.4rem;
+  border-radius: 50px;
+  margin: 1rem 0 0.8rem;
+  font-size: 1.05rem;
+  font-weight: 540;
+  border: 1px solid rgba(115, 165, 200, 0.2);
+  box-shadow: inset 0 1px 5px rgba(255,255,255,0.8), 0 2px 4px rgba(0,20,30,0.02);
+}
+
+.gender-male {
+  color: #1f6392;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.gender-male::before {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.gender-female {
+  color: #b3425a;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.gender-female::before {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.district-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.7rem;
+  color: #4a6e89;
+  font-size: 0.95rem;
+  border-top: 2px dotted #c3d9ee;
+  padding-top: 1rem;
+}
+.district-meta span {
+  font-weight: 650;
+  color: #1e4a6b;
+  background: #eaf3fc;
+  padding: 0.15rem 1rem;
+  border-radius: 30px;
+}
+
+/* chart */
+.chart-container {
+  height: 250px;
+  margin-top: 0.5rem;
+  background: #ffffffd9;
+  backdrop-filter: blur(4px);
+  border-radius: 28px;
+  padding: 1rem 0.4rem 0.4rem;
+  border: 1px solid rgba(165, 195, 225, 0.5);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+}
+.chart-container:hover {
+  box-shadow: var(--shadow-md);
+}
+
+canvas {
+  max-height: 100%;
+  width: 100%;
+  border-radius: 20px;
+}
+
+.footer-note {
+  font-size: 0.8rem;
+  color: #5a7b99;
+  margin-top: 2rem;
+  text-align: right;
+  border-top: 2px dotted #c3d9ee;
+  padding-top: 1rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.badge {
+  background: #e2edf9;
+  color: #0d3d5c;
+  padding: 0.25rem 1rem;
+  border-radius: 50px;
+  font-size: 0.7rem;
+  font-weight: 560;
+  display: inline-block;
+  border: 1px solid white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.leaflet-control-zoom a {
+  background: rgba(255,255,255,0.8);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0,40,60,0.15);
+  color: #113e57;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 8px;
+}
+.leaflet-control-zoom a:hover {
+  background: white;
+}
+
+
+
+
+
+
+
+/* New left column layout */
+.left-column {
+  flex: 3.2;  /* same as original map-panel width */
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;  /* space between map and chart */
+  overflow: hidden;
+}
+
+.map-panel {
+  flex: 0 0 auto;  /* do not grow/shrink, fixed height based on content */
+  height: 60vh;    /* adjust as needed; you may want a specific height */
+  border-radius: 0 20px 0 0;  /* keep original right rounding */
+}
+
+.chart-section {
+  flex: 0 0 auto;
+  padding: 0 0.5rem 0.5rem 0.5rem;  /* some padding around the chart */
+}
+
+.chart-section h3 {
+  font-weight: 500;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #3b5f7c;
+  margin: 1rem 0 0.9rem 0.5rem;  /* consistent with sidebar headings */
+  border-bottom: 2px solid rgba(42, 105, 145, 0.15);
+  padding-bottom: 0.5rem;
+}
+
+.chart-container {
+  height: 250px;  /* same as before */
+  background: #ffffffd9;
+  backdrop-filter: blur(4px);
+  border-radius: 28px;
+  padding: 1rem 0.4rem 0.4rem;
+  border: 1px solid rgba(165, 195, 225, 0.5);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s;
+  margin: 0 0.5rem;  /* slight horizontal margin */
+}
+
+.chart-container:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Adjust sidebar to take the remaining width */
+.sidebar {
+  flex: 1.4;  /* unchanged */
+}

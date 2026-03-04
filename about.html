@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About – Sri Lanka Population Atlas</title>
+    <!-- Inter font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Reuse the same header/footer styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="footer.css">
+    <style>
+        /* Additional styling for about page content */
+        .about-main {
+            max-width: 900px;
+            margin: 3rem auto;
+            padding: 2rem;
+            background: var(--card-white);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-md);
+            color: #1e2f3e;
+            line-height: 1.6;
+        }
+        .about-main h2 {
+            color: var(--primary-medium);
+            font-weight: 550;
+            margin-top: 1.5rem;
+            border-bottom: 2px solid rgba(44,125,160,0.2);
+            padding-bottom: 0.5rem;
+        }
+        .about-main h2:first-of-type {
+            margin-top: 0;
+        }
+        .about-main p {
+            margin: 1rem 0;
+        }
+        .about-main ul {
+            margin: 0.5rem 0 1rem 1.5rem;
+        }
+        .about-main li {
+            margin: 0.3rem 0;
+        }
+        .about-main .contact {
+            background: #e6f0f9;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin-top: 2rem;
+        }
+        .back-link {
+            display: inline-block;
+            margin-top: 2rem;
+            background: var(--accent-blue);
+            color: white;
+            padding: 0.6rem 1.8rem;
+            border-radius: var(--radius-element);
+            text-decoration: none;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .back-link:hover {
+            background: var(--primary-medium);
+        }
+        /* flag/emblem separate cards */
+        .symbol-card {
+            background: #fafcfd;
+            border-radius: 24px;
+            padding: 1.5rem 2rem;
+            margin: 2rem 0 1.5rem;
+            box-shadow: 0 2px 12px rgba(0,30,40,0.05);
+            border: 1px solid rgba(44,125,160,0.15);
+        }
+        .symbol-flex {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .symbol-flex .image-box {
+            flex: 0 0 200px;
+            text-align: center;
+        }
+        .symbol-flex .image-box img {
+            width: 100%;
+            max-width: 220px;
+            border-radius: 12px;
+            box-shadow: 0 6px 12px rgba(0,20,30,0.1);
+            background: white;
+            padding: 0.5rem;
+        }
+        .symbol-flex .description {
+            flex: 1;
+            min-width: 280px;
+        }
+        .emblem-note {
+            background: #ebf3f8;
+            padding: 1rem 1.5rem;
+            border-radius: 20px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="header-content">
+        <h1>
+            <i class="fas fa-map-marked-alt"></i> About the Population Atlas
+        </h1>
+        <!-- home link -->
+        <a href="index.html" class="about-badge" title="Back to the map">
+            <i class="fas fa-arrow-left"></i> Back to Map
+        </a>
+        <div class="country-symbols">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png" alt="Sri Lanka Flag" class="flag-img">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Emblem_of_Sri_Lanka.svg/722px-Emblem_of_Sri_Lanka.svg.png" alt="Sri Lanka Emblem" class="emblem-img">
+        </div>
+    </div>
+    <div class="header-wave"></div>
+</header>
+
+<div class="about-main">
+    <h2>📌 Project Overview</h2>
+    <p>
+        This interactive web map visualises mid‑year population estimates for all 25 districts of Sri Lanka from 2014 to 2024. 
+        The data are provided by the <strong>Registrar General's Department</strong> and are broken down by sex (male/female). 
+        The application allows users to explore population trends over time, view district‑level details, and compare the most populous districts.
+    </p>
+
+    <!-- ========== SEPARATE FLAG SECTION ========== -->
+    <h2>🇱🇰 The National Flag — Lion of Kandy</h2>
+    <div class="symbol-card">
+        <div class="symbol-flex">
+            <div class="image-box">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/11/Flag_of_Sri_Lanka.svg/330px-Flag_of_Sri_Lanka.svg.png" alt="Sri Lanka Flag">
+                <p style="font-weight: 500; margin-top: 0.5rem;">National Flag</p>
+            </div>
+            <div class="description">
+                <p>Officially adopted in 1972, the flag’s central <strong>golden lion</strong> holding a <em>kastane</em> sword represents the Sinhalese people and the legacy of the <strong>Kandyan Empire</strong> — the last indigenous monarchy of Sri Lanka. The four bo leaves (from the sacred fig tree) symbolise Buddhism’s four sublime states: loving‑kindness, compassion, sympathetic joy, and equanimity.</p>
+                <p>The orange and green stripes beside the lion stand for the Tamil and Muslim communities, while the yellow border embodies the unity of all ethnic groups. Together they reflect the island’s multi‑ethnic character and its enduring link to the Kandyan kingdom (1469–1815).</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== SEPARATE EMBLEM SECTION ========== -->
+    <h2>⚜️ National Emblem — heritage of the island</h2>
+    <div class="symbol-card">
+        <div class="symbol-flex">
+            <div class="image-box">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/Emblem_of_Sri_Lanka.svg/722px-Emblem_of_Sri_Lanka.svg.png" alt="Sri Lanka Emblem">
+                <p style="font-weight: 500; margin-top: 0.5rem;">National Emblem</p>
+            </div>
+            <div class="description">
+                <p>The emblem features the same <strong>Kandyan lion</strong> (from the flag of the Kingdom of Kandy) surrounded by petals of the blue lotus (<em>Nymphaea nouchali</em>) — the national flower. Above the lion, a <strong>Dharmacakra</strong> represents the country’s deep Buddhist heritage and the righteous rule of ancient empires (Anuradhapura, Polonnaruwa).</p>
+                <p>A scroll beneath carries the nation’s name in Sinhala script. The emblem was officially adopted in 1972, blending symbols of sovereignty from the pre‑colonial kingdoms with the ideals of the modern republic. The lion motif directly links today’s Sri Lanka to the Kandyan Empire, which resisted colonial rule until 1815.</p>
+            </div>
+        </div>
+    </div>
+    <!-- brief empire note (already included above) but we can add a small extra note if needed -->
+    <div class="emblem-note">
+        <i class="fas fa-crown" style="color: #b35e2e;"></i> 
+        <strong>Empire connection:</strong> Both the lion and the sword are inherited from the royal standards of the Kandyan kingdom — the last independent empire of Sri Lanka. They remain central to the nation’s identity.
+    </div>
+
+    <h2>🗺️ Data & Methodology</h2>
+    <p>
+        Population figures are official estimates published annually by the Registrar General's Department. 
+        They are based on civil registration data and census benchmarks. The dataset includes:
+    </p>
+    <ul>
+        <li>Total population per district for each year (2014–2024).</li>
+        <li>Male and female population counts.</li>
+        <li>Geometries for the 25 districts (simplified for web display).</li>
+    </ul>
+    <p>
+        The map uses <strong>Leaflet</strong> with a custom colour scale (logarithmic) to represent population density. 
+        The top‑10 bar chart is generated with <strong>Chart.js</strong> and updates dynamically when the year slider is moved.
+    </p>
+
+    <h2>🎯 Purpose</h2>
+    <p>
+        The tool is intended for researchers, students, and policy‑makers who need quick access to district‑level demographic data. 
+        It highlights population distribution, gender balance, and changes over the last decade.
+    </p>
+
+    <h2>📥 Data source & citation</h2>
+    <p>
+        <i class="fas fa-database" style="color: var(--accent-blue);"></i> 
+        Registrar General's Department, Sri Lanka. (2014–2024). <em>Mid‑year population estimates by district and sex</em>.
+    </p>
+    <p>
+        If you use this visualisation in your work, please credit:
+        <br>“Developed by A. Mohamed Asfan, using data from the Registrar General's Department.”
+    </p>
+
+    <div class="contact">
+        <h3>📬 Contact & feedback</h3>
+        <p>
+            <i class="fas fa-envelope"></i> Email: <a href="mailto:example@domain.com">example@domain.com</a><br>
+            <i class="fas fa-globe"></i> Website: <a href="#">yourwebsite.com</a><br>
+            <i class="fas fa-code-branch"></i> Source code available on request.
+        </p>
+    </div>
+
+    <a href="index.html" class="back-link"><i class="fas fa-arrow-left"></i> Return to map</a>
+</div>
+
+<footer>
+    <div class="footer-wave"></div>
+    <div class="footer-content">
+        <p>
+            <span><i class="fas fa-copyright"></i> 2026 A. Mohamed Asfan · Developed this website</span>
+            <span><i class="fas fa-database"></i> Data: Registrar General's Department</span>
+        </p>
+        <p class="footer-credit">
+            <i class="fas fa-heart" style="color: #e85d5d;"></i> designed with care for Sri Lanka
+        </p>
+    </div>
+</footer>
+</body>
+</html>
